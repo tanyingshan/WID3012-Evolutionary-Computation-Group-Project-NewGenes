@@ -60,6 +60,9 @@ def uniform(p1, p2):
             c1.append(g2); c2.append(g1)
     return c1, c2
 
+def elitism_selection(pop):
+    return max(pop, key=fitness)
+
 # ---------- Mutation ----------
 def mutate(ind, rate):
     for i in range(len(ind)):
@@ -73,7 +76,7 @@ def run_ga(pop_size, max_gen, mut_rate, crossover, selection):
     stagnant = 0
 
     for gen in range(max_gen):
-        new_pop = elitism(population)
+        new_pop = [max(population, key=fitness)]
 
         while len(new_pop) < pop_size:
             p1 = selection(population)
